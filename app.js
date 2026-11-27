@@ -218,4 +218,4 @@ app.addEventListener('input',e=>{
 });
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.g){e.preventDefault();doSearch(e.target.dataset.g);}});
 render();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=11').catch(()=>{}));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=14').catch(()=>{}));
