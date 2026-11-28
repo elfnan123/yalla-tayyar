@@ -17,7 +17,7 @@ const WA='201018119790';
 const ev=x=>esc(x)||'—';
 const waUrl=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const gmap=p=>p&&p.lat!=null?'https://www.google.com/maps?q='+p.lat+','+p.lon:'';
-S.reg={name:'',phone:'',dob:'',area:'',bike:'',gname:'',gphone:''};S.note='';
+S.reg={name:'',phone:'',dob:'',area:'',bike:''};S.note='';
 const dig=x=>String(x).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
 const okPhone=x=>/^01[0125]\d{8}$/.test(dig(x));
 const ageOf=d=>{if(!d)return null;const b=new Date(d),n=new Date();let a=n.getFullYear()-b.getFullYear();const m=n.getMonth()-b.getMonth();if(m<0||(m===0&&n.getDate()<b.getDate()))a--;return a;};
@@ -62,7 +62,7 @@ function view(){
  <div class="tiles">${services.map(s=>`<button class="tile" data-pick="${s.id}"><span class="ico">${icons[s.id]}</span><span class="tile-body"><span class="tile-title">${s.title}</span><span class="tile-sub">${s.sub}</span></span><span class="tile-val">${s.from}</span></button>`).join('')}</div>
  <p class="hint">اختار الخدمة واكتب التفاصيل، والطلب بيتبعت على واتساب.</p>
  <div class="actions"><button class="btn" data-go="about">شارك التطبيق</button><button class="btn" data-go="reg">سجّل ككابتن</button></div>
- <p class="foot">الطلب بيوصل لصاحب التطبيق على واتساب وهو اللي بيرتبلك الكابتن. السعر اللي تختاره نهائي ومفيش فصال: نقبله أو نعتذر. · v14</p>`;
+ <p class="foot">الطلب بيوصل لصاحب التطبيق على واتساب وهو اللي بيرتبلك الكابتن. السعر اللي تختاره نهائي ومفيش فصال: نقبله أو نعتذر. · v15</p>`;
  if(S.screen==='reg'){const r=S.reg;return `<button class="back" data-go="home">${icons.back} رجوع</button><p class="h1">سجّل ككابتن</p>
  <div class="demo"><b>التسجيل بالرسالة</b><span>بتبعت بياناتك على واتساب، ومفيش رفع صور هنا. هتجيب الورق وقت المقابلة.</span></div>
  <div class="fields">
@@ -71,9 +71,8 @@ function view(){
  <label class="fld"><span>تاريخ الميلاد (لازم 21 سنة أو أكتر)</span><input data-r="dob" type="date" value="${esc(r.dob)}"></label>
  <label class="fld"><span>منطقتك</span><input data-r="area" value="${esc(r.area)}" placeholder="مثلا: فيصل، الجيزة" autocomplete="off"></label>
  <label class="fld"><span>الموتوسيكل (النوع والموديل)</span><input data-r="bike" value="${esc(r.bike)}" autocomplete="off"></label>
- <label class="fld"><span>اسم الضامن</span><input data-r="gname" value="${esc(r.gname)}" autocomplete="off"></label>
- <label class="fld"><span>موبايل الضامن</span><input data-r="gphone" type="tel" inputmode="tel" value="${esc(r.gphone)}" placeholder="01xxxxxxxxx" autocomplete="off"></label></div>
- <div class="demo" style="margin-top:16px"><b>هتجيب معاك وقت المقابلة</b><span>بطاقة الرقم القومي، رخصة القيادة، رخصة الموتوسيكل، الفيش والتشبيه، صورة شخصية، والضامن.</span></div>
+</div>
+ <div class="demo" style="margin-top:16px"><b>هتجيب معاك وقت المقابلة</b><span>بطاقة الرقم القومي، رخصة القيادة، رخصة الموتوسيكل، الفيش والتشبيه، صورة شخصية.</span></div>
  <p id="rst" class="gst rerr"></p>
  <div class="actions"><button class="btn primary wa" data-act="reg-submit">${icons.wa} ابعت الطلب على واتساب</button></div>`;}
  
@@ -181,10 +180,8 @@ app.addEventListener('click',e=>{
    const ag=ageOf(r.dob);if(ag==null)e.push('اكتب تاريخ ميلادك.');else if(ag<21)e.push('السن لازم يكون 21 سنة أو أكتر.');
    if(r.area.trim().length<2)e.push('اكتب منطقتك.');
    if(r.bike.trim().length<2)e.push('اكتب نوع الموتوسيكل.');
-   if(r.gname.trim().length<3)e.push('اكتب اسم الضامن.');
-   if(!okPhone(r.gphone))e.push('موبايل الضامن غلط.');
    if(e.length){document.getElementById('rst').innerHTML=e.map(esc).join('<br>');document.getElementById('rst').scrollIntoView({block:'center'});}
-   else{const t=['طلب تسجيل كابتن في يلا طيّر','الاسم: '+r.name.trim(),'الموبايل: '+dig(r.phone),'السن: '+ageOf(r.dob)+' سنة','المنطقة: '+r.area.trim(),'الموتوسيكل: '+r.bike.trim(),'الضامن: '+r.gname.trim()+' - '+dig(r.gphone),'هجيب الورق وقت المقابلة: بطاقة، رخصة قيادة، رخصة الموتوسيكل، فيش وتشبيه، صورة شخصية.'].join('\n');location.href=waUrl(t);}}
+   else{const t=['طلب تسجيل كابتن في يلا طيّر','الاسم: '+r.name.trim(),'الموبايل: '+dig(r.phone),'السن: '+ageOf(r.dob)+' سنة','المنطقة: '+r.area.trim(),'الموتوسيكل: '+r.bike.trim(),'هجيب الورق وقت المقابلة: بطاقة، رخصة قيادة، رخصة الموتوسيكل، فيش وتشبيه، صورة شخصية.'].join('\n');location.href=waUrl(t);}}
   else if(a==='wa-order')location.href=waUrl(orderText());
   else if(a==='search'){const f=S.fields,er=S.service==='errand';const ok=er?(f.from.trim()&&f.detail.trim()):(f.from.trim()&&f.to.trim());
    if(!ok){gst(er?'اكتب المطلوب وعنوان التوصيل.':'اكتب مكانك والوجهة الأول.');}else go('review');}
@@ -218,4 +215,4 @@ app.addEventListener('input',e=>{
 });
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.g){e.preventDefault();doSearch(e.target.dataset.g);}});
 render();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=14').catch(()=>{}));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=15').catch(()=>{}));
